@@ -393,7 +393,7 @@
   var MOVE_SPEED = 46;
   var HP_MAX = 100, STAMINA_MAX = 100, STAGGER_S = 1.6, STAGGER_REGEN = 35;
 
-  var STRIKE_RANGE = 34, KICK_RANGE = 44, THROW_RANGE = 22, ENGAGE_RANGE = 40, GB_SAFE_RANGE = 52;
+  var STRIKE_RANGE = 34, KICK_RANGE = 44, THROW_RANGE = 22, ENGAGE_RANGE = 40, GB_SAFE_RANGE = 48; // strictly < GB_RANGE_AI*1.3 (52) so a real retreat lands inside both the whiff-guard and the dodge-reward branch
   var STRIKE_RANGE_AI = 34, SWEEP_RANGE_AI = 44, GB_RANGE_AI = 40;
 
   var STRIKE_WINDUP = 0.10, STRIKE_ACTIVE = 0.07, STRIKE_RECOVER = 0.16, STRIKE_DMG = 9, STRIKE_STAM_AI = 10;
@@ -464,7 +464,7 @@
     };
     S.ai = {
       x: LANE_MAX - 24, hp: HP_MAX, stamina: STAMINA_MAX,
-      state: "idle", t: 0, cooldown: 0.6, tellType: null, feinted: false, feintRolled: false,
+      state: "idle", t: 0, cooldown: 0.6, tellType: null, feinted: false, feintRolled: false, gbSafeCrossed: false,
       recoverDur: ATTACK_RECOVER_AI_S, staggerT: 0, hitFlash: 0, counterOpen: false, counterOpenT: 0
     };
     S.roundTime = ROUND_TIME_MAX;
@@ -732,7 +732,10 @@
       fullHitPlayer(FULL_SWEEP_DMG, "sweep"); // sweep always bypasses passive guard
       return;
     }
-    // guardbreak
+    // guardbreak — a latched safe-threshold crossing (see tickAI's "tell" case) always pays out
+    // the dodge, even if the retreat carries the player on past the AI's own whiff-range by the
+    // time this resolves (e.g. all the way to the lane clamp) — the crossing frame is what counts.
+    if (ai.gbSafeCrossed) { dodgeSuccess(); return; }
     if (d > GB_RANGE_AI * 1.3) return;
     if (d >= GB_SAFE_RANGE) { dodgeSuccess(); return; }
     if (S.player.parry.active || isPlayerCommitted()) { fullHitPlayer(FULL_GB_DMG, "guardbreak"); return; }
@@ -769,7 +772,7 @@
     showFeedback("INTERCEPT!", HOUSE.gold);
   }
   function dodgeSuccess() {
-    addScore(60 + S.tier * 6);
+    addScore(120 + S.tier * 10); // parity with parrySuccess()/interceptSuccess() — all 3 triangle legs now weigh the same
     aiEnterRecover(DODGE_OPEN_S);
     Sound.play("dodgeGood");
     showFeedback("DODGE!", HOUSE.violet);
@@ -888,7 +891,7 @@
       acc += TELL_WEIGHTS[TELL_TYPES[i]];
       if (roll <= acc) { chosen = TELL_TYPES[i]; break; }
     }
-    ai.state = "tell"; ai.t = 0; ai.tellType = chosen; ai.feinted = false; ai.feintRolled = false;
+    ai.state = "tell"; ai.t = 0; ai.tellType = chosen; ai.feinted = false; ai.feintRolled = false; ai.gbSafeCrossed = false;
     if (RivalAnim) RivalAnim.setClip("telegraph", { resetFrame: true });
     Sound.play("tellCue");
   }
@@ -915,6 +918,10 @@
         break;
       }
       case "tell": {
+        // guardbreak retreat window: latch the dodge the FRAME the player first crosses the
+        // safe threshold, rather than sampling distance only at the single instant the tell
+        // resolves — a deliberate retreat that drifts back in before resolution still pays out.
+        if (ai.tellType === "guardbreak" && !ai.gbSafeCrossed && dist() >= GB_SAFE_RANGE) ai.gbSafeCrossed = true;
         ai.t += dt;
         if (!ai.feintRolled && ai.t / S.tellDuration >= 0.55) {
           ai.feintRolled = true;
@@ -1123,7 +1130,7 @@
     else if (icon.shape === "diamond") { rctx.beginPath(); rctx.moveTo(cx, cy - r); rctx.lineTo(cx + r, cy); rctx.lineTo(cx, cy + r); rctx.lineTo(cx - r, cy); rctx.closePath(); rctx.fill(); }
     else { rctx.fillRect(cx - r * 0.8, cy - r * 0.8, r * 1.6, r * 1.6); }
     // matching-input hint text
-    rctx.globalAlpha = 1; rctx.fillStyle = HOUSE.ink; rctx.font = "bold " + (4.4 * SCALE) + "px monospace"; rctx.textAlign = "center";
+    rctx.globalAlpha = 1; rctx.fillStyle = HOUSE.ink; rctx.font = "bold " + (5.2 * SCALE) + "px monospace"; rctx.textAlign = "center";
     rctx.fillText(icon.hint, cx, cy + r + 16);
     rctx.restore();
   }
@@ -1328,7 +1335,7 @@
       grantTokens: function (n) { tokens(n | 0); return getTokens(); },
       start: function () { startGame(); },
       setTier: function (n) { if (S) buildMatch(Math.max(1, n | 0)); return S ? S.tier : -1; },
-      forceTell: function (type) { if (S && S.ai && TELL_TYPES.indexOf(type) >= 0) { S.ai.state = "tell"; S.ai.t = 0; S.ai.tellType = type; S.ai.feinted = false; S.ai.feintRolled = true; } return S && S.ai ? S.ai.tellType : null; },
+      forceTell: function (type) { if (S && S.ai && TELL_TYPES.indexOf(type) >= 0) { S.ai.state = "tell"; S.ai.t = 0; S.ai.tellType = type; S.ai.feinted = false; S.ai.feintRolled = true; S.ai.gbSafeCrossed = false; } return S && S.ai ? S.ai.tellType : null; },
       forceStagger: function (who) { enterStagger(who === "ai" ? "ai" : "player"); return S ? (who === "ai" ? S.ai.staggerT : S.player.staggerT) : -1; },
       addScore: function (n) { if (S) addScore(n | 0); return S ? S.score : -1; },
       tick: function (n) {
