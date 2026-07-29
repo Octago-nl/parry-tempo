@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="8%" r="95%">
+      <stop offset="0%" stop-color="#3a1050"/>
+      <stop offset="55%" stop-color="#160a3a"/>
+      <stop offset="100%" stop-color="#050213"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffcc33"/>
+      <stop offset="100%" stop-color="#ff2fb9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241154"/>
+      <stop offset="100%" stop-color="#0b0420"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="600" cy="230" r="120" fill="url(#sun)" opacity="0.85"/>
+  <rect x="0" y="150" width="1200" height="16" fill="#3a1050" opacity="0.6"/>
+  <rect x="0" y="190" width="1200" height="10" fill="#3a1050" opacity="0.5"/>
+  <rect x="0" y="340" width="1200" height="290" fill="url(#floor)"/>
+  <g stroke="#20e6ff" stroke-width="3" opacity="0.35">
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="500" x2="1200" y2="500"/>
+  </g>
+  <!-- cyan duelist (abstract chunky-pixel blocks, no likeness) -->
+  <g transform="translate(430,330)">
+    <rect x="-16" y="-1" width="32" height="60" fill="#12b6d6"/>
+    <rect x="-16" y="-1" width="18" height="60" fill="#5df3ff"/>
+    <circle cx="0" cy="-24" r="22" fill="#31e0ff"/>
+    <circle cx="-8" cy="-30" r="9" fill="#8ff5ff"/>
+    <rect x="18" y="6" width="34" height="14" fill="#5df3ff"/>
+    <rect x="-30" y="58" width="16" height="30" fill="#12b6d6"/>
+    <rect x="8" y="58" width="16" height="30" fill="#0a8ea6"/>
+  </g>
+  <!-- magenta rival -->
+  <g transform="translate(770,330) scale(-1,1)">
+    <rect x="-16" y="-1" width="32" height="60" fill="#c2138f"/>
+    <rect x="-16" y="-1" width="18" height="60" fill="#ff6afd"/>
+    <circle cx="0" cy="-24" r="22" fill="#ff2fb9"/>
+    <circle cx="-8" cy="-30" r="9" fill="#ffb3ef"/>
+    <rect x="18" y="6" width="34" height="14" fill="#ff6afd"/>
+    <rect x="-30" y="58" width="16" height="30" fill="#c2138f"/>
+    <rect x="8" y="58" width="16" height="30" fill="#8a0d67"/>
+  </g>
+  <g fill="none" stroke="#ffcc33" stroke-width="4" opacity="0.9">
+    <path d="M 600 260 L 640 300 L 600 340 L 560 300 Z"/>
+  </g>
+  <rect x="0" y="560" width="1200" height="70" fill="#20e6ff" opacity="0.06"/>
+  <text x="600" y="130" text-anchor="middle" font-family="Chakra Petch, ui-monospace, monospace" font-size="70" font-weight="700" fill="#ffffff" style="text-shadow:0 0 20px #31e0ff">PARRY <tspan fill="#ffcc33">TEMPO</tspan></text>
+  <text x="600" y="185" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" fill="#c9c0ff">can you beat my tempo?</text>
+  <text x="600" y="600" text-anchor="middle" font-family="ui-monospace, monospace" font-size="22" fill="#20e6ff">octago.nl/parry-tempo · Made with Octagonal</text>
+</svg>

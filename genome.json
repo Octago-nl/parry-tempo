@@ -1,0 +1,20 @@
+{
+  "slug": "parry-tempo",
+  "mechanic": "side-view 1v1 duels resolved through a read-and-counter timing window rather than move-variety scoring — an opponent telegraphs a stance-tell a beat before committing to a strike, sweep, or guard-break, and landing the matching counter within a tight window scores big while a mistimed counter eats a full hit; a best-of-N round ladder against escalating AI tiers (reaction speed, tell-duration, feint frequency), plus a local-2P duel mode; a stamina bar drains on blocked hits and refills on clean counters, and a depleted bar opens a brief guard-break window; between rounds a rotating backdrop and a shrinking tell-window raise the stakes",
+  "theme": "dithered synthwave dojo-court — two chunky-pixel duelists trade blows over a dithered sunset backdrop, cyan-you vs magenta-rival, a tempo-ring HUD pulsing on the beat",
+  "art_direction": "character sprites built from large chunky multicolour-pixel blocks with a deliberately limited per-sprite colour count (a period-authentic colour-clash artifact kept as a retro flourish), a dithered gradient sky, and blocky scoreboard glyphs",
+  "juice_pack": "counter-clack",
+  "difficulty_curve": "ladder→escalate",
+  "monetization_slots": [
+    "cabinet_banner",
+    "insert_coin_jar",
+    "arcade_pass_gate"
+  ],
+  "seo_target": "timing counter duel fighter game unblocked",
+  "art_shader": "c64-dither-duel-v1",
+  "parents": [],
+  "engine_version": "engine.current",
+  "created_confidence": "pre-traffic",
+  "source_inspiration": "International Karate + (C64, 1987) — Archer Maclean's triangular three-fighter tournament duel scored on technique variety, with a memorable rotating vignette backdrop; a genre-defining C64 fighting game. (Review-only context.)",
+  "divergence": "Diverges ≥2 signature mechanics: (1) replaces the SIMULTANEOUS three-way triangular duel structure with a sequential 1v1 ladder — no three-fighter-at-once round shape; (2) replaces move-VARIETY judge-scoring (points for using different techniques) with a read-and-counter TIMING-WINDOW scoring system — an entirely different skill test, not a move-diversity tally."
+}
