@@ -1,6 +1,7 @@
 /* Parry Tempo — game.js
  * A self-contained, guaranteed-playable timing-DUEL fighter Cartridge (genome: parry-tempo),
- * abstracted from Archer Maclean-style C64 karate duels. NEW GENRE for the catalog: the
+ * abstracted from classic C64-era timing-duel fighters (see genome.json's source_inspiration
+ * for review-only provenance — never named here). NEW GENRE for the catalog: the
  * "Stance-timing duel" archetype (memory/playbooks/leverage-map.md — pilot alongside
  * parry-break). Two wholly abstract chunky-pixel duelists (cyan-you vs magenta-rival, no
  * named roster, no likeness) trade blows in a single 1v1 lane. The RIVAL periodically
